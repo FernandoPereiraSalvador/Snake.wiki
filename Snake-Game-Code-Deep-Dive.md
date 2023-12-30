@@ -334,6 +334,126 @@ for event in events:
 ```
 If the player clicks within the defined bounds of the restart button, the dead_menu function returns True, indicating that the player wishes to restart the game.
 
+## 6. Snake Class
+The Snake class represents the main character in the Snake game and manages its behavior and state. It is responsible for controlling the snake's movement, direction, growth, and resetting to its initial state.
+
+#### Attributes
+- **body (list):** A list of coordinates (x, y) representing the segments of the snake's body.
+- **direction (tuple):** The current direction in which the snake is moving.
+
+#### Methods
+##### __init__
+```
+def __init__(self):
+    # Initializes a new instance of the Snake class.
+    # ...
+
+    # Coordenadas iniciales
+    initial_x = (SCREEN_WIDTH // 2 // CELL_SIZE - 4) * CELL_SIZE
+    initial_y = (SCREEN_HEIGHT // 2 // CELL_SIZE) * CELL_SIZE
+
+    self.body = [(initial_x, initial_y)]
+
+    self.direction = (1, 0)
+
+    # Le añadimos un segmento extra para que comienze con 2
+    self.grow()
+```
+The constructor initializes a new snake instance with a single segment in the middle of the screen, facing right. It also adds an extra segment to start the game with a length of 2.
+
+##### reset
+```
+def reset(self):
+    # Resets the snake to its initial state.
+    # ...
+
+    # Coordenadas iniciales
+    initial_x = (SCREEN_WIDTH // 2 // CELL_SIZE - 4) * CELL_SIZE
+    initial_y = (SCREEN_HEIGHT // 2 // CELL_SIZE) * CELL_SIZE
+
+    self.body = [(initial_x, initial_y)]
+    self.direction = (1, 0)
+    self.grow()
+```
+The reset method sets the snake back to its initial state, which includes a single segment in the middle of the screen and facing right.
+
+##### move
+```
+def move(self):
+    # Moves the snake one step in its current direction.
+    # ...
+
+    # Calculate the new coordinates for the head of the snake based on its current direction.
+    new_head = (
+        (self.body[0][0] + self.direction[0] * CELL_SIZE) % SCREEN_WIDTH,
+        (self.body[0][1] + self.direction[1] * CELL_SIZE) % SCREEN_HEIGHT
+    )
+
+    # Update the snake's body by replacing the old head with the new head.
+    self.body = [new_head] + self.body[:-1]
+```
+The move method updates the snake's position by moving one step in its current direction. It calculates the new coordinates for the head based on the current direction and updates the entire body accordingly.
+
+##### change_direction
+```
+def change_direction(self, new_direction):
+    # Changes the snake's direction of movement.
+    # ...
+
+    if new_direction[0] * -1 != self.direction[0] or new_direction[1] * -1 != self.direction[1]:
+        self.direction = new_direction
+```
+The change_direction method allows the snake to change its direction of movement, provided the new direction is not opposite to the current direction.
+
+##### grow
+```
+def grow(self):
+    # Makes the snake grow by adding a new segment to the end of its body.
+    # ...
+
+    self.body.append(self.body[-1])
+```
+The grow method increases the length of the snake by adding a new segment to the end of its body.
+
+##### __iter__
+```
+def __iter__(self):
+    # Returns an iterator for the Snake's body segments.
+    # ...
+
+    return iter(self.body)
+```
+The __iter__ method allows iterating over the snake's body segments.
+
+## 7. Food Class
+The Food class represents the food items that appear randomly on the screen. Its main responsibility is to manage the position of the food within the playing area.
+
+#### Attributes
+- **position (tuple):** Represents the current position of the food item.
+
+#### Methods
+##### __init__
+```
+def __init__(self):
+    # Initializes a new instance of the Food class.
+    # ...
+
+    self.position = None
+    self.randomize_position()
+```
+The constructor initializes a new food instance with a random position on the screen.
+
+##### randomize_position
+```
+def randomize_position(self):
+    # Generates a random position for the food within the playing area.
+    # ...
+
+    max_x = (SCREEN_WIDTH - 2 * CELL_SIZE) // CELL_SIZE
+    max_y = (SCREEN_HEIGHT - 2 * CELL_SIZE) // CELL_SIZE
+    self.position = (random.randint(1, max_x) * CELL_SIZE, random.randint(1, max_y) * CELL_SIZE)
+```
+The randomize_position method generates a random position for the food within the playable area of the game board.
 
 
 
