@@ -175,5 +175,90 @@ The process of apple eating and snake growth involves:
 4. **Optional Sound Effects:** Enhancing the gaming experience with auditory feedback.
 5. **Optional Apple Repositioning:** Increasing the game's challenge by relocating the apple.
 
+## 4. Drawing the Game
+The process of drawing the game involves rendering the current game state on the screen. This includes displaying the snake, the apple, the game grid, and any other relevant elements. Let's delve into the details of how the game drawing is accomplished:
+
+```
+# Drawing the game logic
+def draw(screen, game):
+    # Fills the screen with a white color
+    screen.fill((255, 255, 255))
+
+    # Drawing the boxes
+    for x in range(0, SCREEN_WIDTH, CELL_SIZE):
+        for y in range(0, SCREEN_HEIGHT, CELL_SIZE):
+            if (x // CELL_SIZE + y // CELL_SIZE) % 2 == 0:
+                pygame.draw.rect(screen, GRID_COLOR_LIGHT, (x, y, CELL_SIZE, CELL_SIZE))
+            else:
+                pygame.draw.rect(screen, GRID_COLOR_DARK, (x, y, CELL_SIZE, CELL_SIZE))
+
+    # Drawing the frame of the game
+    pygame.draw.rect(screen, FRAME_COLOR, (0, 0, SCREEN_WIDTH, CELL_SIZE))
+    pygame.draw.rect(screen, FRAME_COLOR, (0, 0, CELL_SIZE, SCREEN_HEIGHT))
+    pygame.draw.rect(screen, FRAME_COLOR, (0, SCREEN_HEIGHT - CELL_SIZE, SCREEN_WIDTH, CELL_SIZE))
+    pygame.draw.rect(screen, FRAME_COLOR, (SCREEN_WIDTH - CELL_SIZE, 0, CELL_SIZE, SCREEN_HEIGHT))
+
+    # Draw the apple counter in the upper left corner.
+    # ...
+
+    # Draw record counter in the upper left corner
+    # ...
+
+    # Draw sound button if deactivated or not
+    # ...
+
+    # Drawing the snake
+    for i, segment in enumerate(game.snake):
+        if i == 0:
+            # Draw the head of the snake
+            # ...
+
+            # Draw the eyes of the snake's head
+            # ...
+
+        else:
+            # Draw the rest of the snake segments
+            # ...
+
+    # Draw the resized image of the apple in the position of the food.
+    # ...
+```
+
+#### 4.1 Drawing the Game Grid
+```
+for x in range(0, SCREEN_WIDTH, CELL_SIZE):
+    for y in range(0, SCREEN_HEIGHT, CELL_SIZE):
+        if (x // CELL_SIZE + y // CELL_SIZE) % 2 == 0:
+            pygame.draw.rect(screen, GRID_COLOR_LIGHT, (x, y, CELL_SIZE, CELL_SIZE))
+        else:
+            pygame.draw.rect(screen, GRID_COLOR_DARK, (x, y, CELL_SIZE, CELL_SIZE))
+```
+This code snippet draws the grid of the game by iterating through each cell in the game window. It alternates between drawing light and dark-colored rectangles, creating a checkerboard pattern. This visual grid enhances the game's appearance and provides a clear structure.
+
+#### 4.2 Drawing the Game Frame
+```
+pygame.draw.rect(screen, FRAME_COLOR, (0, 0, SCREEN_WIDTH, CELL_SIZE))
+pygame.draw.rect(screen, FRAME_COLOR, (0, 0, CELL_SIZE, SCREEN_HEIGHT))
+pygame.draw.rect(screen, FRAME_COLOR, (0, SCREEN_HEIGHT - CELL_SIZE, SCREEN_WIDTH, CELL_SIZE))
+pygame.draw.rect(screen, FRAME_COLOR, (SCREEN_WIDTH - CELL_SIZE, 0, CELL_SIZE, SCREEN_HEIGHT))
+```
+This section draws the frame of the game, creating a border around the gameplay area. It consists of rectangles placed at the edges of the screen, effectively framing the playable space and providing visual boundaries.
+
+#### 4.3 Drawing the Snake
+```
+for i, segment in enumerate(game.snake):
+    if i == 0:
+        # Draw the head of the snake
+        # ...
+
+        # Draw the eyes of the snake's head
+        # ...
+
+    else:
+        # Draw the rest of the snake segments
+        # ...
+```
+This part of the code is responsible for rendering the snake on the screen. It iterates through each segment of the snake, distinguishing between the head and the body segments. The head is usually drawn differently to highlight its position, and the eyes are often added to enhance the visual representation.
+
 
 
