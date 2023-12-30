@@ -260,5 +260,80 @@ for i, segment in enumerate(game.snake):
 ```
 This part of the code is responsible for rendering the snake on the screen. It iterates through each segment of the snake, distinguishing between the head and the body segments. The head is usually drawn differently to highlight its position, and the eyes are often added to enhance the visual representation.
 
+## 5. Menus
+Menus play a vital role in the overall user experience of a game, providing a means for players to navigate, initiate actions, and understand game information. The Snake Game includes two main menus: the start menu and the death menu.
+
+#### 5.1 Start Menu
+The start menu is displayed at the beginning of the game and is responsible for presenting essential information to the player before the actual gameplay begins. Let's examine the components and logic involved in the start menu:
+
+```
+# Main game loop
+while True:
+    # ...
+    if game.in_menu:
+        start_game = menu(screen, events)
+        if start_game:
+            game.in_menu = False
+    # ...
+```
+##### 5.1.1 Start Menu Activation
+The start menu is activated when game.in_menu is True. This variable is typically set to True at the beginning of the game or when the player encounters a game over scenario.
+
+##### 5.1.2 Calling the Menu Function
+The menu function is called within the game loop when the player is in the start menu. It takes the current screen and a list of events as parameters.
+```
+start_game = menu(screen, events)
+```
+##### 5.1.3 Start Button Interaction
+The start menu typically includes a "Start Game" button that the player can interact with. The menu function detects mouse clicks and checks if the click occurred within the bounds of the start button.
+
+```
+# Handle mouse click events
+for event in events:
+    if event.type == pygame.MOUSEBUTTONDOWN:
+        if button_rect.collidepoint(event.pos):
+            return True
+```
+If the player clicks within the defined bounds of the start button, the menu function returns True, indicating that the game should transition from the start menu to the gameplay.
+
+#### 5.2 Death Menu
+The death menu is presented when the player loses the game. It provides information about the player's performance in the concluded round and offers the option to restart the game. Let's explore the components of the death menu:
+
+```
+# Main game loop
+while True:
+    # ...
+    if game.game_over:
+        save_record(game.food_count)
+        time.sleep(0.5)
+        restart_game = dead_menu(screen, events, game)
+        if restart_game:
+            game.game_over = False
+            game.food_count = 0
+            game.snake.reset()
+    # ...
+```
+##### 5.2.1 Activation on Game Over
+The death menu is activated when game.game_over is True. This variable is typically set to True when the snake collides with itself or the game boundaries.
+
+##### 5.2.2 Calling the Death Menu Function
+Similar to the start menu, the dead_menu function is called within the game loop when the player encounters a game over scenario. It takes the current screen, a list of events, and the game instance as parameters.
+
+```
+restart_game = dead_menu(screen, events, game)
+```
+##### 5.2.3 Restart Button Interaction
+The death menu typically includes a "Restart Game" button. The dead_menu function detects mouse clicks and checks if the click occurred within the bounds of the restart button.
+
+```
+# Handle mouse click events
+for event in events:
+    if event.type == pygame.MOUSEBUTTONDOWN:
+        if button_rect.collidepoint(event.pos):
+            return True
+```
+If the player clicks within the defined bounds of the restart button, the dead_menu function returns True, indicating that the player wishes to restart the game.
+
+
 
 
